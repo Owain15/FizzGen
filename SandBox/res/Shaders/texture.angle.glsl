@@ -21,17 +21,18 @@ void main()
 #type fragment
 #version 300 es
 
-precision mediump float;
+layout(location = 0) out vec4 FragColor;
 
 in vec2 v_TexCoords;
+//out vec4 FragColor;
 
-out vec4 FragColor;
-
+uniform vec4 u_Color;
+uniform float u_TileingFactor;
 uniform sampler2D u_Texture;
 
 void main()
 {
-	FragColor = texture(u_Texture, v_TexCoords);
+	FragColor = texture(u_Texture, v_TexCoords * u_TileingFactor) * u_Color;
 	
 	//indexed color output for debugging
 	//FragColor = vec4(v_TexCoords, 0.0, 1.0);

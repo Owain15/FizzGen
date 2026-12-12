@@ -173,6 +173,7 @@ namespace FizzGen
 
 		//reset color to white, so that the texture is not tinted
 		s_Data->ColorTextureShader->SetFloat4("u_FragColor", color);
+		s_Data->ColorTextureShader->SetFloat("u_TileingFactor", 1.0f);
 		texture->Bind();
 
 		//position,rotation,scale
